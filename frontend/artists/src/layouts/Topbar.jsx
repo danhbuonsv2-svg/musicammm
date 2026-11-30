@@ -52,10 +52,10 @@ export const Topbar = () => {
   };
 
   return (
-    <header className="sticky top-0 z-30 h-18 bg-spotify-base/90 backdrop-blur-xl px-5 sm:px-8 flex items-center justify-between transition-all select-none">
+    <header className="sticky top-0 z-30 h-14 sm:h-18 shrink-0 bg-spotify-base/90 backdrop-blur-xl px-3 sm:px-6 xl:px-8 flex items-center justify-between gap-2 transition-all select-none">
       {/* ── BÊN TRÁI: TIÊU ĐỀ TRANG DYNAMIC ── */}
-      <div>
-        <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+      <div className="min-w-0">
+        <h2 className="text-sm sm:text-xl font-extrabold text-white tracking-tight">
           {title}
         </h2>
         <p className="text-xs text-spotify-sub hidden sm:block mt-0.5">

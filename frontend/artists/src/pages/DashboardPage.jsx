@@ -170,14 +170,14 @@ export const DashboardPage = () => {
         </div>
 
         {isLoadingStats ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <SkeletonStat />
             <SkeletonStat />
             <SkeletonStat />
             <SkeletonStat />
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             {/* 1. Tổng lượt nghe */}
             <div className="p-5 rounded-2xl bg-[#181818] hover:bg-[#202020] transition-all space-y-3 shadow-lg group">
               <div className="flex items-center justify-between">
@@ -304,7 +304,7 @@ export const DashboardPage = () => {
           </div>
         ) : (
           <div className="bg-[#181818] rounded-2xl overflow-hidden shadow-xl">
-            <div className="overflow-x-auto scrollbar-thin">
+            <div className="overflow-x-auto overscroll-x-contain scrollbar-thin">
               <table className="w-full text-left text-sm select-none">
                 <thead>
                   <tr className="text-xs text-neutral-400 uppercase tracking-wider bg-white/[0.02]">

@@ -400,7 +400,7 @@ export const SongsPage = () => {
             onUpload={() => setIsUploadOpen(true)}
           />
         ) : (
-          <div className="overflow-x-auto scrollbar-thin min-h-[320px]">
+          <div className="overflow-x-auto overscroll-x-contain scrollbar-thin min-h-[320px]">
             <table className="w-full text-left text-sm select-none">
               <thead>
                 <tr className="text-[11px] text-neutral-500 uppercase tracking-wider border-b border-white/[0.04]">

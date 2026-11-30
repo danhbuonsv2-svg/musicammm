@@ -66,10 +66,10 @@ export const Topbar = () => {
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 h-18 bg-spotify-base/90 backdrop-blur-xl px-5 sm:px-8 flex items-center justify-between transition-all select-none border-b border-white/[0.04]">
+    <header className="sticky top-0 z-30 h-14 sm:h-18 shrink-0 bg-spotify-base/90 backdrop-blur-xl px-3 sm:px-6 xl:px-8 flex items-center justify-between gap-2 transition-all select-none border-b border-white/[0.04]">
       {/* ── BÊN TRÁI: TIÊU ĐỀ TRANG DYNAMIC ── */}
-      <div>
-        <h2 className="text-lg sm:text-xl font-extrabold text-white tracking-tight flex items-center gap-2">
+      <div className="min-w-0">
+        <h2 className="text-sm sm:text-xl font-extrabold text-white tracking-tight">
           {title}
         </h2>
         <p className="text-xs text-spotify-sub hidden sm:block mt-0.5">
@@ -80,7 +80,7 @@ export const Topbar = () => {
       {/* ── BÊN PHẢI: TRẠNG THÁI HỆ THỐNG & PROFILE DROPDOWN ── */}
       <div className="flex items-center gap-3.5">
         {/* Status Indicator */}
-        <div className="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+        <div className="hidden xl:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
           <span>Hệ thống: Trực tuyến</span>
         </div>

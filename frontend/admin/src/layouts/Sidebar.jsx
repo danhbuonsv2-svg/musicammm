@@ -44,6 +44,7 @@ export const Sidebar = () => {
     {
       to: "/songs",
       label: "Kiểm duyệt Bài hát",
+      shortLabel: "Bài hát",
       icon: Music,
       badge: pendingSongsCount > 0 ? pendingSongsCount : null,
       badgeColor: "bg-[#fa2d48] text-white",
@@ -51,6 +52,7 @@ export const Sidebar = () => {
     {
       to: "/albums",
       label: "Kiểm duyệt Album",
+      shortLabel: "Album",
       icon: Disc3,
       badge: pendingAlbumsCount > 0 ? pendingAlbumsCount : null,
       badgeColor: "bg-amber-500 text-black",
@@ -58,20 +60,22 @@ export const Sidebar = () => {
     {
       to: "/users",
       label: "Quản lý Người dùng",
+      shortLabel: "Người dùng",
       icon: Users,
     },
     {
       to: "/artists",
       label: "Quản lý Nghệ sĩ",
+      shortLabel: "Nghệ sĩ",
       icon: UserCheck,
     },
   ];
 
   return (
-    <aside className="w-64 lg:w-72 flex-shrink-0 bg-spotify-base rounded-2xl flex flex-col p-4 justify-between select-none">
+    <aside className="order-last shrink-0 border-t border-white/10 bg-spotify-base pb-[env(safe-area-inset-bottom)] lg:order-first lg:w-60 xl:w-72 lg:rounded-2xl lg:border-0 lg:p-4 lg:overflow-y-auto flex flex-col justify-between">
       {/* ── 1. LOGO & BRAND HEADER ── */}
       <div>
-        <div className="flex items-center gap-3 px-2 py-3 mb-6">
+        <div className="hidden lg:flex items-center gap-3 px-2 py-3 mb-6">
           <div className="w-10 h-10 rounded-xl bg-[#fa2d48] flex items-center justify-center shadow-[0_0_20px_rgba(250,45,72,0.4)] flex-shrink-0">
             <ShieldAlert size={22} className="text-white" />
           </div>
@@ -86,8 +90,8 @@ export const Sidebar = () => {
         </div>
 
         {/* ── 2. MENU ĐIỀU HƯỚNG CHÍNH ── */}
-        <div className="space-y-1.5">
-          <p className="px-3 text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-2">
+        <nav aria-label="Điều hướng chính" className="flex lg:block lg:space-y-1.5">
+          <p className="hidden lg:block px-3 text-[11px] font-bold text-neutral-500 uppercase tracking-wider mb-2">
             Hệ thống quản trị
           </p>
 
@@ -99,16 +103,16 @@ export const Sidebar = () => {
                 to={item.to}
                 end={item.end}
                 className={({ isActive }) =>
-                  `flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition-all duration-200 group ${
+                  `relative flex flex-1 min-w-0 items-center justify-center lg:justify-between px-1 py-2 lg:px-3.5 lg:py-3 rounded-xl text-sm font-semibold transition-all duration-200 group ${
                     isActive
-                      ? "bg-[#fa2d48] text-white shadow-[0_4px_16px_rgba(250,45,72,0.35)] scale-[1.01]"
+                      ? "bg-[#fa2d48]/15 text-white lg:bg-[#fa2d48] lg:shadow-[0_4px_16px_rgba(250,45,72,0.35)]"
                       : "text-spotify-sub hover:text-white hover:bg-neutral-800/60"
                   }`
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex flex-col lg:flex-row items-center gap-1 lg:gap-3 min-w-0">
                       <Icon
                         size={18}
                         className={`transition-colors flex-shrink-0 ${
@@ -117,12 +121,13 @@ export const Sidebar = () => {
                             : "text-neutral-400 group-hover:text-white"
                         }`}
                       />
-                      <span className="truncate">{item.label}</span>
+                      <span className="hidden lg:block truncate">{item.label}</span>
+                      <span className="lg:hidden text-[10px] leading-tight text-center">{item.shortLabel || item.label}</span>
                     </div>
 
                     {item.badge !== null && item.badge !== undefined && (
                       <span
-                        className={`text-[10px] px-2 py-0.5 rounded-full font-bold transition-transform ${
+                        className={`hidden lg:inline-block text-[10px] px-2 py-0.5 rounded-full font-bold transition-transform ${
                           isActive
                             ? "bg-white text-black"
                             : item.badgeColor || "bg-neutral-800 text-neutral-300"
@@ -136,10 +141,10 @@ export const Sidebar = () => {
               </NavLink>
             );
           })}
-        </div>
+        </nav>
 
         {/* ── 3. THẺ SHORTCUT QUY TẮC KIỂM DUYỆT ── */}
-        <div className="mt-8 p-4 rounded-xl bg-[#181818] border border-white/[0.04] relative overflow-hidden hidden sm:block">
+        <div className="mt-8 p-4 rounded-xl bg-[#181818] border border-white/[0.04] relative overflow-hidden hidden lg:block">
           <div className="absolute -right-4 -bottom-4 w-20 h-20 bg-[#fa2d48]/10 rounded-full blur-xl pointer-events-none" />
           <div className="flex items-center gap-2 text-xs font-bold text-[#fa2d48] mb-1.5">
             <Sparkles size={14} /> Tiêu chuẩn phát hành
@@ -161,4 +166,3 @@ export const Sidebar = () => {
 };
 
 export default Sidebar;
-

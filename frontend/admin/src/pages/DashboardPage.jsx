@@ -169,7 +169,7 @@ export const DashboardPage = () => {
       </div>
 
       {/* ── 2. 4 THẺ THỐNG KÊ TỔNG QUAN ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {statCards.map((card, idx) => {
           if (card.isLoading) {
             return <SkeletonStat key={idx} />;
@@ -309,7 +309,7 @@ export const DashboardPage = () => {
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto overscroll-x-contain">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-white/[0.04] text-neutral-400 font-semibold uppercase tracking-wider text-[10px]">
@@ -392,7 +392,7 @@ export const DashboardPage = () => {
                 </p>
               </div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto overscroll-x-contain">
                 <table className="w-full text-left text-xs">
                   <thead>
                     <tr className="border-b border-white/[0.04] text-neutral-400 font-semibold uppercase tracking-wider text-[10px]">

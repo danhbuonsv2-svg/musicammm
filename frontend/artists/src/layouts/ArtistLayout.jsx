@@ -66,19 +66,19 @@ export const ArtistLayout = () => {
   };
 
   return (
-    <div className="h-screen w-full bg-spotify-black flex overflow-hidden text-spotify-text p-2 sm:p-2.5 gap-2 sm:gap-2.5 select-none">
+    <div className="h-dvh w-full bg-spotify-black flex flex-col lg:flex-row overflow-hidden text-spotify-text lg:p-2.5 lg:gap-2.5">
       {/* ── SIDEBAR CỐ ĐỊNH BÊN TRÁI ── */}
       <Sidebar />
 
       {/* ── KHUNG CHỨA NỘI DUNG CHÍNH (MAIN VIEW) ── */}
-      <div className="flex-1 flex flex-col relative overflow-hidden bg-spotify-base rounded-2xl">
+      <div className="min-h-0 min-w-0 flex-1 flex flex-col relative overflow-hidden bg-spotify-base lg:rounded-2xl">
         {/* Topbar điều hướng */}
         <Topbar />
 
         {/* Nội dung trang con (Dashboard, Songs, Albums, Profile) */}
         <main
           ref={mainRef}
-          className="flex-1 overflow-y-auto overflow-x-hidden scrollbar-thin p-5 sm:p-8"
+          className="min-h-0 flex-1 overflow-y-auto scrollbar-thin p-3 sm:p-6 xl:p-8"
         >
           <Outlet />
         </main>

@@ -93,7 +93,7 @@ export const LoginPage = () => {
   };
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-[#0d0d0d] text-white">
+    <div className="min-h-dvh grid grid-cols-1 lg:grid-cols-2 bg-[#0d0d0d] text-white">
       {/* ── CỘT TRÁI: HERO BRANDING ADMIN PORTAL ── */}
       <div className="hidden lg:flex flex-col items-center justify-center p-12 relative overflow-hidden bg-gradient-to-br from-[#1a080d] via-[#100c0e] to-[#0a0a0a] border-r border-neutral-800/80">
         {/* Glow hiệu ứng đỏ neon */}
@@ -281,4 +281,3 @@ export const LoginPage = () => {
 };
 
 export default LoginPage;
-

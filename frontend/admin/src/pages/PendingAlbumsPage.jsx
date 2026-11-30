@@ -173,7 +173,7 @@ export const PendingAlbumsPage = () => {
             </p>
           </div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto overscroll-x-contain">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-white/[0.06] bg-[#1d1d1d] text-neutral-400 font-semibold uppercase tracking-wider text-[10px]">
@@ -281,7 +281,7 @@ export const PendingAlbumsPage = () => {
 
         {/* ── PHÂN TRANG DANH SÁCH ── */}
         {totalPages > 1 && (
-          <div className="p-4 border-t border-white/[0.04] bg-[#1b1b1b] flex items-center justify-between text-xs text-neutral-400">
+          <div className="p-4 border-t border-white/[0.04] bg-[#1b1b1b] flex flex-wrap gap-3 items-center justify-between text-xs text-neutral-400">
             <span>
               Hiển thị {filteredAlbums.length} / tổng số {totalElements} album
             </span>

@@ -35,7 +35,7 @@ export const Modal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6">
       {/* Lớp nền mờ Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 backdrop-blur-md transition-opacity duration-200"
@@ -45,13 +45,13 @@ export const Modal = ({
 
       {/* Nội dung Hộp thoại Modal */}
       <div
-        className={`relative w-full ${maxWidth} bg-[#181818] rounded-2xl shadow-[0_24px_50px_rgba(0,0,0,0.95)] z-10 flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 ${className}`}
+        className={`relative w-full ${maxWidth} bg-[#181818] rounded-2xl shadow-[0_24px_50px_rgba(0,0,0,0.95)] z-10 flex max-h-full min-h-0 flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-200 ${className}`}
         role="dialog"
         aria-modal="true"
       >
         {/* Header Modal */}
         {(title || showCloseButton) && (
-          <div className="flex items-start justify-between px-6 pt-6 pb-4 bg-white/[0.02]">
+          <div className="flex items-start justify-between shrink-0 gap-2 px-4 py-3 sm:px-6 sm:pt-6 sm:pb-4 bg-white/[0.02]">
             <div>
               {title && (
                 <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight">
@@ -79,7 +79,7 @@ export const Modal = ({
         )}
 
         {/* Thân Modal */}
-        <div className="p-6 overflow-y-auto max-h-[calc(85vh-120px)] scrollbar-thin">
+        <div className="min-h-0 overflow-auto overscroll-contain p-4 sm:p-6 scrollbar-thin">
           {children}
         </div>
       </div>
